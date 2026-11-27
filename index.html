@@ -78,6 +78,8 @@
   .day.free .n{color:var(--leaf)}
   .day.past{opacity:.45;cursor:default}
   .day.blank{visibility:hidden}
+  .day.hol{background:repeating-linear-gradient(135deg,rgba(120,90,60,.06) 0 6px,transparent 6px 12px);opacity:.6;cursor:default}
+  .day.hol .n{color:var(--tomato)}
   .day.today::after{content:"오늘";position:absolute;top:8px;right:9px;font-size:10.5px;background:var(--ink);color:#fff;border-radius:6px;padding:0 5px}
   .cal.locked .day:not(.past){cursor:not-allowed}
   .tag{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;font-weight:700;width:max-content}
@@ -449,8 +451,12 @@ const monthSeg = () => `<div class="seg">${MONTHS.map(m=>`<button class="${m===S
 
 function viewMine(){
   const mk=S.month, days=daysOf(mk), my=mine();
-  const cells=[]; for (let i=1;i<days[0].w;i++) cells.push(`<div class="day blank"></div>`);
-  for (const x of days){
+  // 달력 칸: 주말만 빼고 공휴일은 '휴무' 칸으로 자리 유지 (날짜가 밀리지 않게)
+  const [yy,mm]=mk.split('-').map(Number), wdays=[];
+  for (let d=1; d<=new Date(yy,mm,0).getDate(); d++){ const w=new Date(yy,mm-1,d).getDay(); if (w>0&&w<6) wdays.push({k:keyOf(yy,mm,d),d,w}); }
+  const cells=[]; for (let i=1;i<wdays[0].w;i++) cells.push(`<div class="day blank"></div>`);
+  for (const x of wdays){
+    if (HOLIDAYS[x.k]){ cells.push(`<div class="day hol"><span class="n">${x.d}</span><span class="who">${esc(HOLIDAYS[x.k])}</span></div>`); continue; }
     const fr=isFree(S.me,x.k), past=isPast(x.k), others=freeOn(x.k).filter(u=>u!==S.me).length;
     cells.push(`<button class="day ${fr?'free':''} ${past?'past':''} ${x.k===TODAY?'today':''}" data-day="${x.k}" ${past?'disabled':''}>
       <span class="n">${x.d}</span>${fr?'<span class="tag free">함께해요</span>':''}${others?`<span class="who">+${others}</span>`:''}</button>`);

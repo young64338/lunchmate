@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta property="og:title" content="결제업무1부 점심메이트">
+<meta property="og:description" content="점심 함께할 날을 맞춰 보는 우리 부서 전용 페이지 🍚">
+<meta name="description" content="점심 함께할 날을 맞춰 보는 결제업무1부 전용 페이지">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='30' rx='21' ry='10' fill='%23fffdf8'/%3E%3Cpath d='M9 32h46q0 22-23 22T9 32z' fill='%23e8553d'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결제업무1부 점심메이트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2420; --sub:#6f6359; --line:rgba(120,90,60,.16);
+    --glass:rgba(255,252,246,.58); --glass-strong:rgba(255,252,246,.78);
+    --tomato:#e04a32; --tomato-soft:rgba(232,85,61,.14); --leaf:#2f8a5c; --leaf-soft:rgba(62,155,107,.16);
+    --mustard:#d8961c; --mustard-soft:rgba(233,169,43,.16);
+    --shadow:0 1px 2px rgba(60,40,20,.05),0 10px 30px rgba(60,40,20,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:14px;line-height:1.5;min-height:100vh;
+    background:
+      radial-gradient(700px 420px at 0% -10%, rgba(255,175,130,.40), transparent 60%),
+      radial-gradient(640px 420px at 100% 0%, rgba(150,210,175,.35), transparent 60%),
+      #f7f1e8;
+    background-attachment:fixed}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit}
+  .wrap{position:relative;max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+  .glass{background:var(--glass);border:1px solid rgba(255,255,255,.65);box-shadow:var(--shadow);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+  header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .dept{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:2px 10px;font-size:12.5px;font-weight:700;margin-bottom:6px;letter-spacing:.5px}
+  h1{font-family:Jua,sans-serif;font-weight:400;font-size:34px;margin:0;letter-spacing:-.5px}
+  h1 span{color:var(--tomato)}
+  .tagline{color:var(--sub);margin-top:2px}
+  .stats{display:flex;gap:8px;flex-wrap:wrap}
+  .stat{border-radius:14px;padding:8px 14px;min-width:96px}
+  .stat b{display:block;font-size:20px;font-family:Jua,sans-serif;font-weight:400}
+  .stat small{color:var(--sub)}
+  .whoami{cursor:pointer;text-align:left;font:inherit;color:inherit;border-color:rgba(224,74,50,.45)!important;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .banner{border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+  .banner.demo{background:rgba(251,239,210,.8);border:1px solid #f1d58f}
+  .banner.warn{background:rgba(253,228,220,.85);border:1px solid #f5bfae}
+  .tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+  .tab{background:none;border:none;padding:10px 16px;color:var(--sub);font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tab.on{color:var(--ink);border-color:var(--tomato)}
+  .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+  .grid>*{min-width:0}
+  @media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr)!important}}
+  .card{border-radius:20px;padding:18px}
+  .card h2{font-size:16px;margin:0 0 4px}
+  .hint{color:var(--sub);font-size:12.5px;margin:0 0 14px}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .spacer{flex:1}
+  .muted{color:var(--sub)}
+
+  /* name pill */
+  .pill-n{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 11px;border-radius:999px;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.2px;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+  .pill-n.lg{height:30px;padding:0 15px;font-size:14.5px}
+  .pill-n.me{outline:2px solid rgba(43,36,32,.75);outline-offset:1px}
+  .pills{display:flex;flex-wrap:wrap;gap:5px}
+
+  /* month switch */
+  .seg{display:inline-flex;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{border:none;background:none;border-radius:999px;padding:4px 14px;font-weight:700;color:var(--sub)}
+  .seg button.on{background:var(--ink);color:#fff}
+
+  /* calendar */
+  .cal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .dow{text-align:center;color:var(--sub);font-size:12px;font-weight:500;padding-bottom:2px}
+  .day{position:relative;border:1.5px solid var(--line);border-radius:14px;background:rgba(255,255,255,.6);min-height:84px;padding:8px 9px;text-align:left;display:flex;flex-direction:column;gap:4px;transition:transform .08s,border-color .15s,background .15s}
+  .day:hover:not(:disabled){border-color:var(--leaf);transform:translateY(-1px)}
+  .day .n{font-weight:700;font-size:15px}
+  .day .who{margin-top:auto;font-size:11.5px;color:var(--sub)}
+  .day.free{background:rgba(220,241,228,.85);border-color:var(--leaf)}
+  .day.free .n{color:var(--leaf)}
+  .day.past{opacity:.45;cursor:default}
+  .day.blank{visibility:hidden}
+  .day.today::after{content:"오늘";position:absolute;top:8px;right:9px;font-size:10.5px;background:var(--ink);color:#fff;border-radius:6px;padding:0 5px}
+  .cal.locked .day:not(.past){cursor:not-allowed}
+  .tag{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;font-weight:700;width:max-content}
+  .tag.free{background:var(--leaf);color:#fff}
+  .legend{display:flex;gap:14px;color:var(--sub);font-size:12px;margin-top:12px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .quick{display:flex;gap:6px;margin-bottom:12px}
+  .btn{border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+  .btn:hover{border-color:var(--ink)}
+  .btn.pri{background:var(--tomato);border-color:var(--tomato);color:#fff}
+  .btn.leaf{background:var(--leaf);border-color:var(--leaf);color:#fff}
+  .btn.ghost{border-color:transparent;background:transparent;color:var(--sub)}
+  .btn.sm{padding:3px 9px;font-size:12px;border-radius:8px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .confirm{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;border-radius:14px;border:1.5px dashed rgba(120,90,60,.3);background:rgba(255,250,242,.6)}
+  .confirm.done{border-style:solid;border-color:var(--leaf);background:rgba(220,241,228,.7)}
+  .confirm .txt{flex:1;min-width:180px} .confirm .txt b{display:block;font-size:14.5px} .confirm .txt small{color:var(--sub)}
+  .confirm .btn{padding:9px 18px;font-size:14px}
+
+  /* daily list */
+  .daily{margin:0 -6px;padding:0 6px}
+  .solo{max-width:760px;margin:0 auto}
+  .wk+.wk{margin-top:18px}
+  .wk-h{display:flex;align-items:baseline;gap:8px;padding:6px 10px;margin:0 -4px 2px;border-radius:10px;background:rgba(255,255,255,.55)}
+  .wk-h b{font-size:14px} .wk-h .muted{font-size:12px}
+  .dline.past{opacity:.45}
+  .tday{display:inline-block;margin-left:5px;font-size:10px;background:var(--ink);color:#fff;border-radius:5px;padding:0 5px;vertical-align:2px}
+  .pick{max-width:760px;margin-left:auto;margin-right:auto}
+  .dline{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .dline:last-child{border-bottom:none}
+  .dline .d{font-weight:700}
+  .dline.mine .d{color:var(--leaf)}
+  .dline .cnt{font-size:12px;color:var(--sub);white-space:nowrap}
+  .dline .none{color:var(--sub);font-size:12.5px}
+  .dline.top{background:linear-gradient(90deg,rgba(62,155,107,.10),transparent);border-radius:10px}
+
+  /* today's pick */
+  .pick{margin-bottom:18px}
+  .pick-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:12px}
+  @media (max-width:700px){.pick-body{grid-template-columns:1fr}}
+  .pick-name{font-family:Jua,sans-serif;font-size:30px;line-height:1.15}
+  .pick-meta{color:var(--sub);margin-top:4px}
+  .pick-menu{margin-top:6px;font-weight:500}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:999px;padding:4px 12px;font-size:12.5px}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .cat{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;color:#fff;vertical-align:3px;margin-left:6px}
+  .rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:12px;max-height:360px;overflow:auto}
+  .ritem{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.55);border:1px solid var(--line);font-size:12.5px;text-decoration:none}
+  .ritem:hover{border-color:var(--ink)}
+  .ritem b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tiny{font-size:11.5px;color:var(--sub);margin:10px 0 0}
+
+  /* team */
+  .mx-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.5)}
+  table.mx{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%}
+  .mx th,.mx td{padding:6px 4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+  .mx th{background:rgba(255,248,236,.92);position:sticky;top:0;z-index:1;font-weight:500;color:var(--sub)}
+  .mx th.top{color:var(--ink);background:rgba(220,241,228,.95)}
+  .mx td.name,.mx th.name{position:sticky;left:0;background:rgba(255,252,246,.95);text-align:left;padding-left:12px;z-index:2;min-width:150px}
+  .mx th.name{background:rgba(255,248,236,.98);z-index:3}
+  .cell{width:20px;height:20px;border-radius:6px;display:inline-block}
+  .cell.f{background:var(--leaf)} .cell.fp{background:#9fd3b6} .cell.x{background:rgba(120,90,60,.1)}
+  .mx td.past,.mx th.past{opacity:.4}
+  .mx tfoot td{font-weight:700;background:rgba(255,248,236,.92)}
+  .st{font-size:11px;border-radius:6px;padding:0 6px;font-weight:700}
+  .st.ok{background:var(--leaf);color:#fff} .st.wip{background:var(--mustard);color:#fff} .st.no{background:rgba(120,90,60,.14);color:var(--sub)}
+  .log{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}
+  .log li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+  .log time{color:var(--sub);font-size:11.5px;white-space:nowrap}
+
+  /* modal */
+  .scrim{position:fixed;inset:0;background:rgba(40,28,20,.32);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal{background:var(--glass-strong);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);border-radius:20px;width:min(460px,100%);max-height:92vh;overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+  .modal h3{margin:0 0 14px;font-size:17px}
+  label.f{display:block;font-size:12.5px;color:var(--sub);margin:10px 0 4px;font-weight:500}
+  select{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+  .group{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.5)}
+  .who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .who-card{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid var(--line);background:rgba(255,255,255,.7);border-radius:14px;padding:14px 8px}
+  .who-card:hover{border-color:var(--tomato)} .who-card.on{border-color:var(--tomato);background:rgba(253,228,220,.8)}
+  .who-card small{color:var(--sub);font-size:11.5px}
+  .chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin:10px -18px 0;padding:0 18px 2px;scrollbar-width:none}
+  .chips.scroll::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap}
+  .quick .chip{font-size:12px;padding:3px 10px}
+  .pick-act{display:flex;gap:8px}
+  .day .who{font-weight:700}
+  .confirm{position:sticky;bottom:12px;z-index:5;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(255,250,242,.9)}
+  .confirm.done{background:rgba(220,241,228,.92)}
+  .mx td.name{min-width:118px!important}
+  @media (max-width:600px){
+    .wrap{padding:16px 12px 40px}
+    header{gap:10px;margin-bottom:12px}
+    h1{font-size:28px}
+    .tagline{font-size:12.5px}
+    .stats{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .stat{min-width:0;padding:7px 10px} .stat b{font-size:16px} .stat small{font-size:11px}
+    .card{padding:14px;border-radius:18px}
+    .chips.scroll{margin:10px -14px 0;padding:0 14px 2px}
+    .pick-name{font-size:24px}
+    .pick-act{display:grid;grid-template-columns:1fr 1fr} .pick-act .btn{justify-content:center;padding:10px}
+    .cal{gap:5px}
+    .day{min-height:56px;padding:6px;border-radius:11px;gap:2px}
+    .day .n{font-size:14px}
+    .day .tag{font-size:0;width:8px;height:8px;padding:0;border-radius:50%;position:absolute;top:8px;right:7px}
+    .day.today::after{top:auto;bottom:5px;right:5px;font-size:9.5px}
+    .day .who{font-size:11px}
+    .dline{grid-template-columns:64px 1fr auto;gap:8px}
+    .pill-n{height:22px;padding:0 9px;font-size:12px}
+    .confirm{bottom:8px;padding:12px}
+    .tabs .tab{flex:1}
+  }
+  .brand{display:flex;align-items:flex-end;gap:10px}
+  .mascot{position:relative;animation:bob 2.8s ease-in-out infinite;margin-bottom:-4px}
+  .mascot .bubble{position:absolute;right:58px;top:-6px;white-space:nowrap;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:3px 9px;font-size:11.5px;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+  .mascot .bubble::after{content:"";position:absolute;right:-6px;top:10px;border:5px solid transparent;border-left-color:#fff}
+  .ill{display:inline-block;vertical-align:middle;flex:none}
+  .ill .steam{animation:steam 2.4s ease-in-out infinite}
+  .sleepy{opacity:.85;margin-right:4px}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+  @keyframes steam{0%,100%{opacity:.35;transform:translateY(2px)}50%{opacity:1;transform:translateY(-2px)}}
+  @media (prefers-reduced-motion:reduce){.mascot,.ill .steam{animation:none}}
+  .pick-main{display:flex;align-items:center;gap:14px}
+  .pick-art{width:76px;height:76px;border-radius:22px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 1px var(--line)}
+  .pick-art .ill{animation:bob 3.2s ease-in-out infinite}
+  .ritem .ill{margin:-3px 0}
+  .dline .none{display:flex;align-items:center}
+  .confirm.done .ill{margin:-6px -4px -6px -6px}
+  @media (max-width:600px){.mascot svg{width:62px;height:62px}.mascot .bubble{right:48px}.pick-art{width:64px;height:64px;border-radius:18px}.pick-art svg{width:54px;height:54px}}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:60;box-shadow:var(--shadow)}
+  .empty{color:var(--sub);text-align:center;padding:26px 8px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div><div class="dept">결제업무1부</div><h1>점심<span>메이트</span></h1>
+      <div class="tagline" id="tagline">함께할 날을 맞춰 점심 친구 만들기</div></div>
+      <div id="mascotSlot"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <div id="banner"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"><div class="empty">불러오는 중…</div></main>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+/* ===================== 설정 ===================== */
+const MONTHS = ['2026-12','2027-01'];                 // 2026년 12월, 2027년 1월
+const HOLIDAYS = {'2026-12-25':'성탄절','2027-01-01':'신정'};   // 주말 외 쉬는 날
+const WD = ['일','월','화','수','목','금','토'];
+const ROSTER = [['p1','김영상'],['p2','전누리'],['p3','안혜선'],['p4','김영은'],['p5','남재우'],['p6','오지영'],['p7','최리나'],['p8','김소영']];
+const NAME = Object.fromEntries(ROSTER), IDS = ROSTER.map(r=>r[0]);
+const ME_KEY = 'lunchmate.me';
+
+/* 오늘의 추천: TP타워(의사당대로 96, 여의도역 1번 출구) 기준. 도보 분은 주소 기준 추정치, null은 위치 확인 필요 */
+const FOOD = [
+ ['호시우보','한식','한우 등심구이·솥밥','TP타워 2층',1],['폴트버거 TP타워점','양식','수제버거','TP타워',1],['츠키젠 TP타워점','일식','돈카츠','TP타워',1],
+ ['일일향 여의도점','중식','짬뽕·육즙 탕수육','오투타워 2층',2],['설계도','한식','닭갈비·볶음밥','국제금융로8길 11 대영빌딩',4],['하카타분코 여의도점','일식','돈코츠 라멘','국제금융로8길 16 신영증권 지하',4],
+ ['주문진횟집','한식','물회·동태탕','국제금융로8길 25 지하',4],['진진만두 여의도점','한식','손만두술국·어복쟁반','국제금융로8길 34 오륜빌딩 3층',5],['하동관 여의도역점','한식','곰탕','여의나루로 50',4],
+ ['을지다락 여의도','양식','오므라이스·로제 파스타','교직원공제회관 지하',4],['진주집','한식','콩국수·닭칼국수','여의도백화점 지하',5],['별미볶음점','한식','오삼·제육 직화볶음','여의도백화점 지하',5],
+ ['홍콩','중식','짜장면·짬뽕','여의도백화점 지하',5],['산삼골','한식','오리전골·한정식','여의도백화점 7층',5],['돈대리 돈까스백반','일식','돈까스 백반','여의나루로 67',6],
+ ['오키보루','일식','츠케멘','여의나루로 77-1',7],['삼동소바 여의도점','일식','소바·우동','의사당대로 127',6],['사리원 IFC몰점','한식','불고기·냉면','IFC몰',8],
+ ['콘타이','아시안','태국 쌀국수·팟타이','IFC몰',8],['마마리다이닝','한식','제철 반상','IFC몰 L3',8],['크리스탈제이드 IFC몰점','중식','딤섬·완탕면','IFC몰',8],
+ ['허머스키친','아시안','후무스·중동 요리','IFC몰 L3',8],['마마된장','한식','된장찌개·비빔밥','IFC몰',8],['훠궈야 IFC몰점','중식','훠궈 점심특선','IFC몰',8],
+ ['송옥 IFC','일식','판메밀·돈가스','IFC몰 L3',8],['오미식당 IFC몰점','일식','연어·장어덮밥','IFC몰',8],['여의나룻 IFC몰점','한식','곰탕·육개장','IFC몰',8],
+ ['카페 마마스 IFC','샐러드','리코타 샐러드·파니니','IFC몰',8],['팔당반점 여의도점','중식','런치 스페셜·쟁반짜장','은행로 37',8],['하동관 여의도점','한식','곰탕','은행로 3',8],
+ ['겐카츠','일식','로스카츠·카레','은행로 54',10],['다복집','한식','직화 제육·생선구이','은행로 58',10],['리샨 여의도점','중식','차돌짬뽕·와사비새우','의사당대로 38',10],
+ ['서평옥 여의도공원직영점','한식','평양냉면','의사당대로 38',10],['구이구이 여의도본점','한식','생선구이 정식','의사당대로 38',10],['오르조 르브텀','양식','생면 파스타·브런치','국제금융로 70',10],
+ ['란나타이','아시안','팟타이·똠양 쌀국수','국제금융로 86 롯데캐슬아이비 지하',12],['후라토식당 여의도직영점','일식','규카츠·오므라이스','국제금융로2길 32',10],['로와이드 여의도','양식','브런치·재첩 국밥 파스타','여의대로 70 원센티널',9],
+ ['오네스타 키친','양식','쉬림프 핫크림 파스타','여의대방로65길 17',11],['미소돈까스','양식','옛날 경양식 돈까스','여의대방로69길 28 유성빌딩 2층',11],['미분당 여의도점','아시안','쌀국수','여의나루로 113',10],
+ ['크리스피프레시 여의도파크원점','샐러드','포케·샐러드','파크원',10],['호우섬 더현대서울','중식','뽀짜이판·딤섬','더현대 서울',11],['정돈 프리미엄 더현대서울','일식','등심·안심카츠','더현대 서울 6층',11],
+ ['공탕 더현대서울','한식','돼지곰탕','더현대 서울',11],['이탈리 더현대서울','양식','피자·파스타','더현대 서울',11],['마츠노하나 더현대서울','일식','텐동','더현대 서울 지하 1층',11],
+ ['송 더현대서울','일식','돌냄비우동·쟁반메밀','더현대 서울 6층',11],['아이엠바오 더현대서울','중식','미국식 중식 플레이트','더현대 서울 지하 1층',11],['SMT 라운지 더현대서울','양식','홍콩·멕시칸','더현대 서울 6층',11],
+ ['프로티너 더현대서울','샐러드','샐러드 박스','더현대 서울 지하 1층',11],['박가네빈대떡 더현대서울','한식','녹두빈대떡·전덮밥','더현대 서울 지하 1층',11],['파낙스','한식','삼계탕','샛강역 인근',13],
+ ['청수우동메밀냉면','일식','메밀국수·돌냄비우동','샛강역 인근',13],['사대부집곳간','한식','한식 코스(고층 뷰)','여의도',null],['가양칼국수 버섯매운탕','한식','버섯매운탕 칼국수','여의도',null],
+ ['타마','일식','장어덮밥','여의도',null],['화목순대국','한식','순대국','여의도',null],['달맞이꽃게탕','한식','꽃게탕 점심특선','여의도',null],
+ ['신복촌','한식','생우럭탕','여의도',null],['다미','일식','생선구이','여의도역 인근',null],['장미의 집','한식','냉동 삼겹살·백반','여의도',null],
+ ['구마산','한식','추어탕·석쇠불갈비','여의도',null],['대동문','한식','어복쟁반·이북음식','여의도',null],['남도집','한식','제육볶음','여의도',null],
+ ['오복수산 여의도점','일식','카이센동','여의도',null],['오한수우육면가','아시안','홍콩식 우육탕면','여의도',null],['윤셰프갤러리 구내식당','한식','한식 뷔페','여의도',null],
+ ['화양가옥','양식','점심 파스타·리조또','여의도',null],['여의도 따로국밥','한식','따로국밥','동여의도',null],['거창왕돈까스','양식','옛날 왕돈까스','백상빌딩',null],
+ ['진진바라 여의도점','한식','한정식','여의도',null],['능동미나리 여의도점','한식','미나리 곰탕·육회비빔밥','여의도',null],['하노','중식','낙지 짬뽕','여의도',null],
+ ['서궁','중식','중식 요리','여의도',null],['렌위치 여의도','샐러드','샌드위치','여의도',null],['강공순할매집 전복신랑해물각시','한식','해물 요리','여의도',null],
+ ['희정식당','한식','부대찌개','여의도',null],['슈치쿠','일식','일식','여의도',null],
+];
+const CATS = ['전체','한식','중식','일식','양식','아시안','샐러드'];
+const CAT_COLOR = {한식:'#c2402a',중식:'#b7801a',일식:'#3e5fb0',양식:'#8547a8',아시안:'#1f7f80',샐러드:'#2c7a52'};
+const naverUrl = n => 'https://map.naver.com/p/search/' + encodeURIComponent(/여의도|IFC|더현대|TP타워|파크원/.test(n) ? n : n + ' 여의도');
+
+/* ===================== 그림 (직접 그린 SVG) ===================== */
+const face = (x,y,k=1,mood='happy') => {
+  const e = mood==='sleep'
+    ? `<path d="M${x-7*k} ${y} q${2.5*k} ${2*k} ${5*k} 0 M${x+2*k} ${y} q${2.5*k} ${2*k} ${5*k} 0" stroke="#3a2a22" stroke-width="${1.8*k}" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="${x-5*k}" cy="${y}" r="${1.9*k}" fill="#3a2a22"/><circle cx="${x+5*k}" cy="${y}" r="${1.9*k}" fill="#3a2a22"/><circle cx="${x-4.4*k}" cy="${y-.7*k}" r="${.6*k}" fill="#fff"/><circle cx="${x+5.6*k}" cy="${y-.7*k}" r="${.6*k}" fill="#fff"/>`;
+  const m = mood==='sleep' ? `<ellipse cx="${x}" cy="${y+5*k}" rx="${1.6*k}" ry="${1.2*k}" fill="#3a2a22"/>`
+    : `<path d="M${x-2.6*k} ${y+3.2*k} q${2.6*k} ${3*k} ${5.2*k} 0" stroke="#3a2a22" stroke-width="${1.6*k}" fill="none" stroke-linecap="round"/>`;
+  return e+m+`<ellipse cx="${x-9.5*k}" cy="${y+3.5*k}" rx="${2.8*k}" ry="${1.7*k}" fill="#ff8f8f" opacity=".6"/><ellipse cx="${x+9.5*k}" cy="${y+3.5*k}" rx="${2.8*k}" ry="${1.7*k}" fill="#ff8f8f" opacity=".6"/>`;
+};
+const svg = (inner, size, cls='') => `<svg class="ill ${cls}" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">${inner}</svg>`;
+const ART = {
+  한식: s => svg(`<g class="steam"><path d="M24 14 q-3 -4 0 -8 M32 12 q-3 -4 0 -8 M40 14 q-3 -4 0 -8" stroke="#c9b9aa" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+    <ellipse cx="32" cy="30" rx="21" ry="10" fill="#fffdf8" stroke="#e8ddd0" stroke-width="1.5"/><circle cx="25" cy="26" r="1.2" fill="#e8ddd0"/><circle cx="36" cy="24" r="1.2" fill="#e8ddd0"/><circle cx="41" cy="29" r="1.2" fill="#e8ddd0"/>
+    <path d="M9 32 h46 q0 22 -23 22 q-23 0 -23 -22z" fill="#e8553d"/><path d="M9 32 h46" stroke="#c94430" stroke-width="2"/><rect x="24" y="53" width="16" height="4" rx="2" fill="#c94430"/>${face(32,41,1)}`, s),
+  중식: s => svg(`<path d="M8 44 Q8 20 32 17 Q56 20 56 44 Q32 52 8 44z" fill="#fff6e8" stroke="#e8c79a" stroke-width="1.8"/>
+    <path d="M22 21 q2 5 0 9 M29 18 q2 5 0 9 M36 18 q2 5 0 9 M43 21 q2 5 0 9" stroke="#e8c79a" stroke-width="1.6" fill="none" stroke-linecap="round"/>${face(32,37,1)}`, s),
+  일식: s => svg(`<path d="M32 9 Q37 9 50 34 Q57 50 44 52 H20 Q7 50 14 34 Q27 9 32 9z" fill="#fffdf8" stroke="#e8ddd0" stroke-width="1.6"/>
+    <rect x="22" y="40" width="20" height="13" rx="2" fill="#2f5d3a"/>${face(32,31,.95)}`, s),
+  양식: s => svg(`<ellipse cx="32" cy="46" rx="26" ry="9" fill="#fff" stroke="#e8ddd0" stroke-width="1.6"/>
+    <path d="M14 42 Q14 22 32 21 Q50 22 50 42z" fill="#f7cf6b"/><path d="M18 36 q6 -6 12 0 t12 0 M20 30 q6 -6 12 0 t10 0" stroke="#e7b347" stroke-width="1.6" fill="none"/>
+    <circle cx="32" cy="20" r="6" fill="#e8553d"/><path d="M30 14 l2 -3 l2 3" stroke="#3e9b6b" stroke-width="2" fill="none" stroke-linecap="round"/>${face(32,35,.9)}`, s),
+  아시안: s => svg(`<path d="M44 6 L30 30 M50 8 L36 31" stroke="#b07a46" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M14 30 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0" stroke="#f3d27a" stroke-width="2.4" fill="none"/>
+    <path d="M8 32 h48 q0 22 -24 22 q-24 0 -24 -22z" fill="#2fa3a3"/><path d="M8 32 h48" stroke="#22807f" stroke-width="2"/><rect x="24" y="53" width="16" height="4" rx="2" fill="#22807f"/>${face(32,42,1)}`, s),
+  샐러드: s => svg(`<circle cx="22" cy="27" r="8" fill="#7cc58a"/><circle cx="33" cy="22" r="9" fill="#5fb36f"/><circle cx="43" cy="27" r="8" fill="#8fd19a"/><circle cx="28" cy="24" r="3" fill="#ff7a6b"/><circle cx="40" cy="22" r="2.6" fill="#ffd166"/>
+    <path d="M8 32 h48 q0 22 -24 22 q-24 0 -24 -22z" fill="#fff" stroke="#cfe8d4" stroke-width="2"/><rect x="24" y="53" width="16" height="4" rx="2" fill="#cfe8d4"/>${face(32,42,1)}`, s),
+  sleepy: s => svg(`<path d="M32 9 Q37 9 50 34 Q57 50 44 52 H20 Q7 50 14 34 Q27 9 32 9z" fill="#fffdf8" stroke="#e8ddd0" stroke-width="2"/>
+    <rect x="22" y="40" width="20" height="13" rx="2" fill="#2f5d3a"/>${face(32,31,.95,'sleep')}<text x="46" y="14" font-size="11" font-weight="700" fill="#b7a89a">z</text><text x="53" y="7" font-size="8" font-weight="700" fill="#cbbdb0">z</text>`, s, 'sleepy'),
+};
+const mascot = () => `<div class="mascot" aria-hidden="true"><div class="bubble">오늘 뭐 먹지?</div>${ART.한식(76)}</div>`;
+
+/* ===================== 날짜 유틸 ===================== */
+const pad = n => String(n).padStart(2,'0');
+const keyOf = (y,m,d) => `${y}-${pad(m)}-${pad(d)}`;
+const now = new Date();
+const todayKey = () => { const d=new Date(); return keyOf(d.getFullYear(), d.getMonth()+1, d.getDate()); };
+let TODAY = todayKey();
+const THIS_MONTH = TODAY.slice(0,7);
+// 날짜가 바뀌면(자정 지나면) 화면을 새 날짜 기준으로 다시 그림
+setInterval(()=>{ const t=todayKey(); if (t!==TODAY){ TODAY=t; S.pickName=null; render(); } }, 60000);
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden){ const t=todayKey(); if (t!==TODAY){ TODAY=t; S.pickName=null; render(); } } });
+const DAYS = MONTHS.flatMap(mk => {
+  const [y,m] = mk.split('-').map(Number), out = [], last = new Date(y, m, 0).getDate();
+  for (let d=1; d<=last; d++){
+    const w = new Date(y, m-1, d).getDay(), k = keyOf(y,m,d);
+    if (w===0||w===6||HOLIDAYS[k]) continue;
+    out.push({k, d, w, mk});
+  }
+  return out;
+});
+const DAYSET = new Set(DAYS.map(x=>x.k));
+const isPast = k => k < TODAY;
+const fmt = k => { const [y,m,d]=k.split('-').map(Number); return `${m}/${d}(${WD[new Date(y,m-1,d).getDay()]})`; };
+const monthLabel = mk => (mk.slice(0,4)!=='2026' ? mk.slice(2,4)+'년 ' : '') + Number(mk.slice(5))+'월';
+const daysOf = mk => DAYS.filter(x=>x.mk===mk);
+
+/* ===================== 상태 ===================== */
+const S = {
+  mode:'loading', me:null, readOnly:false, people:{}, activity:[], tab:'mine', stale:false,
+  month: MONTHS.includes(THIS_MONTH) ? THIS_MONTH : MONTHS[0],
+  pickCat:'전체', pickNear:false, pickName:null, listOpen:false,
+};
+/* 구글 시트 API 주소 (Apps Script 웹 앱 URL) */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzoU0XLfgOxA2STEncUHBIPC3_c_lpmgBYa7XsawZ-pQN2hQhdeB3O2N3DHPRep7E1--w/exec';
+const API_ON = /^https:\/\/script\.google\.com\//.test(API_URL);
+async function gs(fn, ...a){
+  if (fn==='getAll'){
+    const r = await fetch(API_URL + '?action=getAll&t=' + Date.now(), {cache:'no-store'});
+    const j = await r.json(); if (!j.ok) throw new Error(j.error||'load failed'); return j.data;
+  }
+  const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify({action:'save', id:a[0], body:a[1]})});
+  const j = await r.json(); if (!j.ok) throw new Error(j.error||'save failed'); return true;
+}
+
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#c2402a','#2c7a52','#b7801a','#3e5fb0','#8547a8','#1f7f80','#b04a6b','#6b5d22'];
+const colorOf = id => COLORS[Math.max(0,IDS.indexOf(id))%COLORS.length];
+const nameOf = id => NAME[id] || '알 수 없음';
+const given = id => { const n=nameOf(id); return n.length>=3 ? n.slice(1) : n; };
+const pill = (id, cls='') => `<span class="pill-n ${cls} ${id===S.me?'me':''}" style="background:${colorOf(id)}" title="${esc(nameOf(id))}">${esc(given(id))}</span>`;
+
+/* 신뢰할 수 없는 공유 데이터 정리 */
+const isDate = k => typeof k==='string' && /^\d{4}-\d\d-\d\d$/.test(k);
+function cleanPerson(raw){
+  const r = raw && typeof raw==='object' ? raw : {};
+  const free = Array.isArray(r.free) ? [...new Set(r.free.filter(k=>isDate(k)&&DAYSET.has(k)))] : [];   // 12월·1월 날짜만
+  let confirmed = {};
+  if (typeof r.confirmed==='number') confirmed = {};      // 예전 형식(11월) — 버림
+  else if (r.confirmed && typeof r.confirmed==='object')
+    for (const [k,v] of Object.entries(r.confirmed)) if (MONTHS.includes(k) && Number(v)>0) confirmed[k]=Number(v);
+  return {free, confirmed, updated: Number(r.updated)||0};
+}
+
+/* ===================== 파생 ===================== */
+const P = id => S.people[id] || {free:[],confirmed:{},updated:0};
+const mine = () => P(S.me);
+const isFree = (id,k) => P(id).free.includes(k);
+const freeOn = k => IDS.filter(u=>isFree(u,k));
+const myCount = (id, mk) => P(id).free.filter(k=>k.startsWith(mk)&&DAYSET.has(k)).length;
+const status = (id, mk=S.month) => P(id).confirmed[mk] ? 'ok' : myCount(id,mk) ? 'wip' : 'no';
+const ST_TXT = {ok:'확정', wip:'작성 중', no:'미입력'};
+
+/* ===================== 저장 ===================== */
+let saveTimer=null, saving=Promise.resolve(), dirty=false, pend=null;
+function flushSave(){
+  clearTimeout(saveTimer); saveTimer=null;
+  if (!pend) return;
+  const {who} = pend; pend=null;
+  const body = {...P(who), updated: Date.now()};
+  if (S.people[who]) S.people[who].updated = body.updated;
+  if (S.mode!=='live'){ dirty=false; return; }
+  saving = saving.then(()=>gs('savePerson', who, {free:body.free, confirmed:body.confirmed}))
+    .catch(e=>onWriteErr(e)).finally(()=>{ dirty=false; });
+}
+function saveMine(){ clearTimeout(saveTimer); dirty=true; saveTimer = setTimeout(flushSave, 700); }
+function setMine(fn, msg){
+  const cur = mine();
+  if (!pend) pend = {who:S.me, before:new Set(cur.free), msgs:[]};
+  if (msg) pend.msgs.push(msg);
+  const next = {free:[...cur.free], confirmed:{...cur.confirmed}, updated:cur.updated};
+  fn(next); S.people[S.me] = next; render(); saveMine();
+}
+function onWriteErr(e){ toast('저장에 실패했어요. 잠시 후 다시 시도해 주세요.'); render(); }
+const guard = () => { if (!S.me){ openPicker(); return false; } if (S.readOnly){ toast('보기 전용 상태예요.'); return false; } return true; };
+const locked = () => { if (mine().confirmed[S.month]){ toast(`${monthLabel(S.month)} 일정은 확정됐어요. 바꾸려면 [정정하기]를 눌러 주세요.`); return true; } return false; };
+
+/* ===================== 액션 ===================== */
+function toggleDay(k){
+  if (!guard() || isPast(k) || locked()) return;
+  setMine(m => { m.free = m.free.includes(k) ? m.free.filter(x=>x!==k) : [...m.free,k].sort(); });
+}
+function bulk(kind){
+  if (!guard() || locked()) return;
+  const up = daysOf(S.month).filter(x=>!isPast(x.k));
+  setMine(m => {
+    if (kind==='all') m.free = [...new Set([...m.free, ...up.map(x=>x.k)])].sort();
+    else if (kind==='none') { const s=new Set(up.map(x=>x.k)); m.free = m.free.filter(k=>!s.has(k)); }
+    else { const w=Number(kind); m.free = [...new Set([...m.free, ...up.filter(x=>x.w===w).map(x=>x.k)])].sort(); }
+  });
+}
+function confirmMine(){
+  if (!guard()) return;
+  const list = mine().free.filter(k=>k.startsWith(S.month)&&DAYSET.has(k)&&!isPast(k)).sort();
+  setMine(m=>{ m.confirmed[S.month]=Date.now(); }, list.length ? `${monthLabel(S.month)} 일정 확정 (${list.length}일: ${list.map(fmt).join(', ')})` : `${monthLabel(S.month)} 일정 확정 (함께할 날 없음)`);
+  flushSave(); toast(`${monthLabel(S.month)} 일정을 확정했어요!`);
+}
+function editMine(){
+  if (!guard()) return;
+  setMine(m=>{ delete m.confirmed[S.month]; }, `${monthLabel(S.month)} 일정 정정 시작`);
+  flushSave(); toast('정정 모드예요. 날짜를 고친 뒤 다시 [확정하기]를 눌러 주세요.');
+}
+
+/* ===================== 렌더 ===================== */
+function render(){
+  const mk=S.month;
+  const best = daysOf(mk).filter(x=>!isPast(x.k)).map(x=>({k:x.k,n:freeOn(x.k).length})).sort((a,b)=>b.n-a.n)[0];
+  document.getElementById('tagline').textContent = '함께할 날을 맞춰 점심 친구 만들기';
+  const ms=document.getElementById('mascotSlot'); if (!ms.firstChild) ms.innerHTML = mascot();
+  document.getElementById('stats').innerHTML = `
+    <button class="stat glass whoami" data-pick="1">${S.me?`<span class="pill-n lg" style="background:${colorOf(S.me)}">${esc(given(S.me))}</span>`:'<b>나 선택</b>'}<small>바꾸기</small></button>
+    <div class="stat glass"><b>${IDS.filter(u=>status(u)==='ok').length}/${IDS.length}</b><small>${monthLabel(mk)} 확정</small></div>
+    <div class="stat glass"><b>${best&&best.n?fmt(best.k):'—'}</b><small>많이 모이는 날</small></div>`;
+  let b='';
+  if (S.mode==='offline') b+=`<div class="banner warn"><b>아직 저장소가 연결되지 않았어요.</b> 관리자(김영은)에게 알려 주세요.</div>`;
+  if (S.stale) b+=`<div class="banner warn">구글 시트에 연결하지 못했어요. 잠시 후 새로고침해 주세요.</div>`;
+  if (S.readOnly && S.mode!=='offline') b+=`<div class="banner warn"><b>지금은 보기만 가능해요.</b></div>`;
+  document.getElementById('banner').innerHTML=b;
+  document.getElementById('tabs').innerHTML = [['mine','내 일정'],['daily','함께해요'],['team','부서 현황']].map(([k,t])=>`<button class="tab ${S.tab===k?'on':''}" data-tab="${k}">${t}</button>`).join('');
+  document.getElementById('view').innerHTML = S.tab==='mine' ? viewPick()+viewMine() : S.tab==='daily' ? viewDaily() : viewTeam();
+}
+const monthSeg = () => `<div class="seg">${MONTHS.map(m=>`<button class="${m===S.month?'on':''}" data-month="${m}">${monthLabel(m)}</button>`).join('')}</div>`;
+
+function viewMine(){
+  const mk=S.month, days=daysOf(mk), my=mine();
+  const cells=[]; for (let i=1;i<days[0].w;i++) cells.push(`<div class="day blank"></div>`);
+  for (const x of days){
+    const fr=isFree(S.me,x.k), past=isPast(x.k), others=freeOn(x.k).filter(u=>u!==S.me).length;
+    cells.push(`<button class="day ${fr?'free':''} ${past?'past':''} ${x.k===TODAY?'today':''}" data-day="${x.k}" ${past?'disabled':''}>
+      <span class="n">${x.d}</span>${fr?'<span class="tag free">함께해요</span>':''}${others?`<span class="who">+${others}</span>`:''}</button>`);
+  }
+  const list = my.free.filter(k=>k.startsWith(mk)&&DAYSET.has(k)&&!isPast(k)).sort();
+  const done = my.confirmed[mk];
+  const cbar = !S.me ? '' : done
+    ? `<div class="confirm done">${ART.한식(40)}<div class="txt"><b>✓ ${monthLabel(mk)} 확정 · ${list.length}일</b><small>${stamp(done)}</small></div><button class="btn" data-edit="1">정정하기</button></div>`
+    : `<div class="confirm"><div class="txt"><b>${list.length}일 선택</b><small>${list.length?list.map(fmt).join(', '):'아직 고른 날이 없어요'}</small></div><button class="btn pri" data-confirm="1">확정하기</button></div>`;
+
+  return `<div class="solo">
+    <section class="card glass">
+      <div class="row"><h2>${monthLabel(mk)} 함께할 날짜</h2><span class="spacer"></span>${monthSeg()}</div>
+      <p class="hint" style="margin-top:6px">함께할 수 있는 날을 누르고 <b>확정하기</b>를 눌러 주세요. <span class="muted">+숫자는 함께할 동료 수예요.</span></p>
+      ${done?'':`<div class="quick chips scroll" style="margin-top:0;margin-bottom:12px"><button class="chip" data-bulk="all">전체</button>
+        ${[1,2,3,4,5].map(w=>`<button class="chip" data-bulk="${w}">매주 ${WD[w]}</button>`).join('')}
+        <button class="chip" data-bulk="none">지우기</button></div>`}
+      <div class="cal ${done?'locked':''}">${[1,2,3,4,5].map(w=>`<div class="dow">${WD[w]}</div>`).join('')}${cells.join('')}</div>
+      ${(()=>{ const h=Object.entries(HOLIDAYS).filter(([k])=>k.startsWith(mk)); return h.length?`<p class="tiny">주말과 ${h.map(([k,n])=>fmt(k).replace(/\(.\)/,'')+' '+n).join(', ')}은 제외했어요.</p>`:''; })()}
+      ${cbar}
+    </section>
+  </div>`;
+}
+
+function weekDays(offset){   // 오늘이 속한 주(0) / 다음 주(1)의 월~금
+  const [y,m,d]=TODAY.split('-').map(Number), base=new Date(y,m-1,d), w=base.getDay();
+  const mon=new Date(y,m-1,d-((w+6)%7)+offset*7);
+  return [0,1,2,3,4].map(i=>{ const t=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i); return keyOf(t.getFullYear(),t.getMonth()+1,t.getDate()); });
+}
+function viewDaily(){
+  const weeks=[['이번 주',weekDays(0)],['다음 주',weekDays(1)]];
+  const range=ks=>`${fmt(ks[0]).replace(/\(.\)/,'')} – ${fmt(ks[4]).replace(/\(.\)/,'')}`;
+  const block=([label,ks])=>{
+    const rows=ks.map(k=>{
+      if (HOLIDAYS[k]) return `<div class="dline past"><span class="d">${fmt(k)}</span><span class="none">${esc(HOLIDAYS[k])} 휴무</span><span></span></div>`;
+      if (!DAYSET.has(k)) return '';
+      const ppl=freeOn(k), past=isPast(k);
+      return `<div class="dline ${ppl.includes(S.me)?'mine':''} ${past?'past':''} ${k===TODAY?'today':''}><span class="d">${fmt(k)}${k===TODAY?'<span class="tday">오늘</span>':''}</span>
+        ${ppl.length?`<div class="pills">${ppl.map(u=>pill(u)).join('')}</div>`:`<span class="none">${ART.sleepy(22)}아직 선택한 사람이 없어요</span>`}
+        <span class="cnt">${ppl.length?ppl.length+'명':''}</span></div>`;
+    }).join('');
+    return `<div class="wk"><div class="wk-h"><b>${label}</b><span class="muted">${range(ks)}</span></div>
+      ${rows||`<div class="empty" style="padding:14px 8px">이 주는 달력 범위(${MONTHS.map(monthLabel).join('·')}) 밖이에요.</div>`}</div>`;
+  };
+  return `<div class="solo"><section class="card glass">
+    <div class="row"><h2>함께해요</h2><span class="spacer"></span><span class="muted" style="font-size:12px">매일 자동 업데이트</span></div>
+    <p class="hint" style="margin-top:6px">이번 주와 다음 주만 보여요.</p>
+    <div class="daily">${weeks.map(block).join('')}</div></section></div>`;
+}
+
+/* ---- 오늘의 추천 ---- */
+function pickPool(){ return FOOD.filter(r=>(S.pickCat==='전체'||r[1]===S.pickCat) && (!S.pickNear || (r[4]!=null && r[4]<=10))); }
+function hashStr(s){ let h=2166136261; for (const c of s){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
+function currentPick(){
+  const pool = pickPool(); if (!pool.length) return null;
+  const hit = S.pickName && pool.find(r=>r[0]===S.pickName);
+  return hit || pool[hashStr(TODAY+S.pickCat+S.pickNear)%pool.length];
+}
+function viewPick(){
+  const r = currentPick(), pool = pickPool();
+  const walk = r && (r[4]!=null ? `도보 ${r[4]}분` : '위치 확인 필요');
+  return `<section class="card glass pick">
+    <div class="row"><h2>오늘의 추천 점심 🥢</h2><span class="muted" style="font-size:12px">TP타워 기준 ${FOOD.length}곳</span></div>
+      <div class="chips scroll">${CATS.map(c=>`<button class="chip ${S.pickCat===c?'on':''}" data-cat="${c}">${c}</button>`).join('')}
+      <button class="chip ${S.pickNear?'on':''}" data-near="1">10분 이내</button></div>
+    ${r?`<div class="pick-body"><div class="pick-main"><div class="pick-art">${ART[r[1]](68)}</div><div>
+        <div class="pick-name">${esc(r[0])}<span class="cat" style="background:${CAT_COLOR[r[1]]}">${esc(r[1])}</span></div>
+        <div class="pick-menu">${esc(r[2])}</div>
+        <div class="pick-meta">${esc(r[3])} · ${walk}</div></div></div>
+      <div class="pick-act"><button class="btn pri" data-reroll="1">다시 뽑기</button>
+        <a class="btn" href="${naverUrl(r[0])}" target="_blank" rel="noopener">네이버 지도 ↗</a></div></div>`
+      :`<div class="empty">조건에 맞는 곳이 없어요.</div>`}
+    <button class="btn sm ghost" style="margin-top:8px;padding-left:0" data-list="1">${S.listOpen?'목록 접기':`전체 목록 ${pool.length}곳 보기`}</button>
+    ${S.listOpen?`<div class="rlist">${pool.map(x=>`<a class="ritem" href="${naverUrl(x[0])}" target="_blank" rel="noopener">${ART[x[1]](26)}<b>${esc(x[0])}</b><span class="muted">${x[4]!=null?x[4]+'분':''}</span></a>`).join('')}</div>`:''}
+    ${S.listOpen?'<p class="tiny">웹 검색으로 모은 목록이에요. 도보 시간은 추정치라 방문 전 네이버 지도에서 확인해 주세요.</p>':''}
+  </section>`;
+}
+function reroll(){
+  const pool = pickPool(); if (pool.length<2) return;
+  const cur = currentPick(); let n;
+  do { n = pool[Math.floor(Math.random()*pool.length)]; } while (cur && n[0]===cur[0]);
+  S.pickName = n[0]; render();
+}
+
+function viewTeam(){
+  const mk=S.month, days=daysOf(mk);
+  const counts = days.map(x=>freeOn(x.k).length);
+  const top = days.map((x,i)=>({k:x.k,n:counts[i]})).filter(x=>!isPast(x.k)&&x.n>0).sort((a,b)=>b.n-a.n).slice(0,3).map(x=>x.k);
+  const ppl = [...IDS].sort((a,b)=>a===S.me?-1:b===S.me?1:0);
+  const head = days.map(x=>`<th class="${isPast(x.k)?'past':''} ${top.includes(x.k)?'top':''}">${x.d}<br>${WD[x.w]}</th>`).join('');
+  const rows = ppl.map(u=>{ const st=status(u), c=P(u).confirmed[mk];
+    return `<tr><td class="name"><div class="row" style="gap:6px;flex-wrap:nowrap">${pill(u)}<span class="st ${st}">${ST_TXT[st]}</span></div></td>
+      ${days.map(x=>{const fr=isFree(u,x.k); return `<td class="${isPast(x.k)?'past':''}"><span class="cell ${fr?(c?'f':'fp'):'x'}" title="${esc(nameOf(u))} · ${fmt(x.k)}${fr?(c?' 함께해요(확정)':' 함께해요(작성 중)'):''}"></span></td>`;}).join('')}</tr>`; }).join('');
+  const foot = `<tr><td class="name">함께하는 인원</td>${counts.map((n,i)=>`<td class="${isPast(days[i].k)?'past':''}">${n||''}</td>`).join('')}</tr>`;
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
+    <section class="card glass">
+      <div class="row"><div><h2>${monthLabel(mk)} 현황판 🍱</h2><p class="hint" style="margin:0">진한 초록 확정 · 연한 초록 작성 중</p></div>
+      <span class="spacer"></span>${monthSeg()}</div>
+      <div style="height:14px"></div>
+      <div class="mx-wrap"><table class="mx"><thead><tr><th class="name">부서원</th>${head}</tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
+      <div class="row" style="margin-top:14px">${top.length?`<span class="hint" style="margin:0">함께하기 좋은 날 <b>${top.map(fmt).join(', ')}</b></span>`:''}<span class="spacer"></span><button class="btn pri" data-match="1">랜덤 조 짜기</button></div>
+    </section>
+</div>`;
+}
+function ago(t){ const m=Math.round((Date.now()-t)/60000); if(m<1) return '방금'; if(m<60) return m+'분 전'; const h=Math.round(m/60); if(h<24) return h+'시간 전'; return Math.round(h/24)+'일 전'; }
+function stamp(t){ const d=new Date(t); return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+
+/* ===================== 모달 ===================== */
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
+function modal(html, onMount, sticky){
+  const r=document.getElementById('modalRoot');
+  r.innerHTML=`<div class="scrim"><div class="modal" role="dialog">${html}</div></div>`;
+  if (!sticky) r.querySelector('.scrim').addEventListener('click',e=>{ if(e.target.classList.contains('scrim')) closeModal(); });
+  onMount && onMount(r.querySelector('.modal'));
+}
+function openPicker(){
+  const fixed = !S.me;
+  modal(`<div style="text-align:center;margin-bottom:4px">${ART.한식(64)}${ART.중식(52)}${ART.일식(56)}</div><h3 style="text-align:center">나는 누구인가요?</h3>
+    <p class="hint">내 이름을 고르면 그 이름으로 함께할 날이 기록돼요. 이 브라우저에서는 다음에도 기억해요.</p>
+    <div class="who-grid">${ROSTER.map(([id])=>{ const c=myCount(id,S.month);
+      return `<button class="who-card ${id===S.me?'on':''}" data-me="${id}">${pill(id,'lg')}<small>${c?`${monthLabel(S.month)} 함께할 날 ${c}일`:'아직 입력 전'}</small></button>`; }).join('')}</div>
+    ${fixed?'':'<div class="actions"><button class="btn ghost" data-x>닫기</button></div>'}`, el=>{
+      el.querySelector('.who-grid').onclick=e=>{ const b=e.target.closest('[data-me]'); if(!b) return; setMe(b.dataset.me); closeModal(); toast(`${given(S.me)}님, 반가워요! 점심을 함께할 날을 골라 주세요.`); };
+      const x=el.querySelector('[data-x]'); if (x) x.onclick=closeModal;
+    }, fixed);
+}
+function setMe(id){ if (pend) flushSave(); S.me=id; S.tab='mine'; try{ localStorage.setItem(ME_KEY,id); }catch(_){} render(); }
+function openMatch(){
+  const upcoming = daysOf(S.month).filter(x=>!isPast(x.k));
+  if (!upcoming.length){ toast('남은 영업일이 없어요.'); return; }
+  const def = upcoming.map(x=>({k:x.k,n:freeOn(x.k).length})).sort((a,b)=>b.n-a.n)[0];
+  modal(`<h3>랜덤 조 짜기</h3>
+    <p class="hint">고른 날 함께할 사람들을 섞어 조를 짜 보는 미리보기예요. 마음에 들 때까지 다시 섞을 수 있어요.</p>
+    <div class="two"><div><label class="f">날짜</label><select id="g-date">${upcoming.map(x=>`<option value="${x.k}" ${x.k===def.k?'selected':''}>${fmt(x.k)} · 함께할 사람 ${freeOn(x.k).length}명</option>`).join('')}</select></div>
+    <div><label class="f">조 인원</label><select id="g-size">${[2,3,4].map(n=>`<option value="${n}" ${n===3?'selected':''}>${n}명씩</option>`).join('')}</select></div></div>
+    <div style="margin-top:14px" id="g-out"></div>
+    <div class="actions"><button class="btn ghost" data-x>닫기</button><button class="btn pri" id="g-shuffle">다시 섞기</button></div>`, el=>{
+      const out=el.querySelector('#g-out'), ds=el.querySelector('#g-date'), gs=el.querySelector('#g-size');
+      const draw=()=>{ const g=makeGroups(freeOn(ds.value), Number(gs.value));
+        out.innerHTML = g.length? g.map((x,i)=>`<div class="group"><b>${i+1}조</b><div class="pills">${x.map(u=>pill(u)).join('')}</div></div>`).join('') : '<div class="empty">${ART.sleepy(48)}<br>이 날 함께할 사람이 2명 미만이에요.</div>'; };
+      draw(); ds.onchange=draw; gs.onchange=draw; el.querySelector('#g-shuffle').onclick=draw; el.querySelector('[data-x]').onclick=closeModal;
+    });
+}
+function makeGroups(pool, size){
+  if (pool.length<2) return [];
+  const a=[...pool]; for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  const gs=[]; for (let i=0;i<a.length;i+=size) gs.push(a.slice(i,i+size));
+  if (gs.length>1 && gs[gs.length-1].length<2) gs[gs.length-2].push(...gs.pop());
+  return gs;
+}
+
+/* ===================== 이벤트 ===================== */
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-confirm],[data-edit],[data-pick],[data-tab],[data-day],[data-bulk],[data-month],[data-match],[data-cat],[data-near],[data-reroll],[data-list]');
+  if (!t) return; const d=t.dataset;
+  if (d.confirm) confirmMine();
+  else if (d.edit) editMine();
+  else if (d.pick) openPicker();
+  else if (d.tab){ S.tab=d.tab; render(); }
+  else if (d.day) toggleDay(d.day);
+  else if (d.bulk) bulk(d.bulk);
+  else if (d.month){ S.month=d.month; render(); }
+  else if (d.match) openMatch();
+  else if (d.cat){ S.pickCat=d.cat; S.pickName=null; render(); }
+  else if (d.near){ S.pickNear=!S.pickNear; S.pickName=null; render(); }
+  else if (d.reroll) reroll();
+  else if (d.list){ S.listOpen=!S.listOpen; render(); }
+});
+let toastT; function toast(m){ const r=document.getElementById('toastRoot'); r.innerHTML=`<div class="toast">${esc(m)}</div>`; clearTimeout(toastT); toastT=setTimeout(()=>r.innerHTML='',2600); }
+
+/* ===================== 데모 (저장소 없을 때만) ===================== */
+function startDemo(){
+  // 저장소에 연결되지 않은 경우: 가짜 데이터 없이 빈 화면 + 안내만 보여줌
+  S.mode='offline'; S.readOnly=true; S.people={};
+  afterLoad();
+}
+function afterLoad(){
+  let saved=null; try{ saved=localStorage.getItem(ME_KEY); }catch(_){}
+  if (IDS.includes(saved)) S.me=saved;
+  render();
+  if (!S.me) openPicker();
+}
+
+/* ===================== 시작 ===================== */
+(async function init(){
+  render();
+  if (!API_ON){ startDemo(); return; }
+  S.mode='live';
+  let first=true, loading=false;
+  const load = async () => {
+    if (loading) return; loading=true;
+    try{
+      const all = await gs('getAll'); const next={};
+      for (const [id,v] of Object.entries(all||{})) if (IDS.includes(id)) next[id]=cleanPerson(v);
+      if (S.me && S.people[S.me] && dirty) next[S.me]=S.people[S.me];
+      S.people=next; S.stale=false;
+    }catch(_){ S.stale=true; }
+    loading=false;
+    if (first){ first=false; afterLoad(); } else render();
+  };
+  await load();
+  setInterval(()=>{ if (!document.hidden && !dirty) load(); }, 20000);          // 20초마다 다른 사람 입력 반영
+  document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && !dirty) load(); });
+})();
+</script>
+</body>
+</html>
